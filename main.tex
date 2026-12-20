@@ -215,7 +215,7 @@ allcolors=blue,
  plainpages=false,
                         % PDF related options
  unicode=true,          % Unicode encoded PDF strings
- pdfencoding=auto,      % for unicode in 
+ pdfencoding=auto,      % enable use of unicode
 }
 
 \usepackage[all]{hypcap}	%% prevents an issue related to hyperref and caption linking
@@ -373,7 +373,7 @@ allcolors=blue,
 \pagenumbering{roman}
 \setcounter{page}{1}
 \begin{abstract}
-This report concerns the assignment of U.N. \glspl{SDG} for GRU theses from \gls{KTH} that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} theses, only \num{8} have \glspl{SDG} reported in DiVA.
+This report concerns the assignment of U.N. \glspl{SDG} for GRU theses from \gls{KTH} that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} first- and second-cycle theses, only \num{8} have \glspl{SDG} reported in \gls{DiVA}'s \glspl{SDG} metadata field.
 
 
 \end{abstract}
@@ -420,21 +420,18 @@ The \glspl{SDG} are designed as \textit{universal policy objectives and outcomes
 
 \subsection{Context}
 \label{sec:context}
-
-
+After my earlier examination of \gls{SDG} usage in third-cycle theses, this study examines their usage in first- and second-cycle theses.
 
 \section{Methodology}
 \label{sec:Methodology}
 This project extracted the \gls{SDG} notes available via \gls{DiVA} on 15 December 2026 using a Jupyter notebook. The data was collected by exporting \gls{MODS} files for the following types of publications: \enquote{bookReview}, \enquote{comprehensiveDoctoralThesis}, \enquote{review}, \enquote{monographDoctoralThesis}, \enquote{article}, \enquote{comprehensiveLicentiateThesis}, \enquote{artisticOutput}, \enquote{monographLicentiateThesis}, \enquote{book}, \enquote{manuscript}, \enquote{chapter}, \enquote{other}, \enquote{collection}, \enquote{patent}, \enquote{conferencePaper}, \enquote{report}, \enquote{conferenceProceedings}, \enquote{studentThesis}, and \enquote{dissertation}. The \gls{MODS} \gls{XML} was parsed and the publications inserted into a Python Pandas DataFrame. Metadata (titles, subtitles, keywords, abstracts, and identified \glspl{SDG} from the \gls{DiVA} data) for \enquote{studentThesis} publications was exported in \gls{JSON} format.
 
-\textbf{NB:} The naming of the files is in the form \fname{t\_\{document\_number\}.json}, but the \texttt{document\_number} has no meaning --- it is simply to give each file a unique name.
+\textbf{NB:} The naming of the files is in the form \fname{t\_\{document\_number\}.json}, but the \texttt{document\_number} has no meaning --- it is simply to give each file a unique name. Moreover, these filenames are \textbf{not} shown in this report.
 
 \subsection{Focus}
 \label{sec:focus}
 
-The primary focus of this study was to identify current \glspl{SDG} usage. This has two parts: \first \glspl{SDG} explicitly reported in the \gls{DiVA} record and \Second abstracts that explicitly mention \glspl{SDG}.
-
-A secondary focus was to estimate the \glspl{SDG} that could have been reported.
+The primary focus of this study was to identify current \glspl{SDG} usage. This has two parts: \first \glspl{SDG} explicitly reported in the \gls{DiVA} record and \Second abstracts that explicitly mention \glspl{SDG}. A secondary focus was to estimate the \glspl{SDG} that could have been reported.
 
 A script, \fname{sdg\_classifier\_dual\_language.py}, is available in the \dname{scripts} directory of the GitHub project \url{https://github.com/gqmaguirejr/KTH-3rd-cycle-template-restructured--testing} and was used to process the extracted metadata. In doing so, I used the Three-Tier Suggestion Precedence described in \Cref{sec:threeTierSuggestionPrecedence}.
 
@@ -457,7 +454,7 @@ Furthermore, this study does not identify individual authors or \gls{DiVA} admin
 
 \section{DiVA reported SDGs}
 \label{sec:actualData}
-Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, only \num{8} have \glspl{SDG} reported in \gls{DiVA}, see \Cref{tab:reportedSDGs}.
+Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, only \num{8} have \glspl{SDG} reported in \gls{DiVA} (in the \glspl{SDG} meta data field), see \Cref{tab:reportedSDGs}.
 
 \begin{table}[!ht]
   \centering
@@ -465,7 +462,7 @@ Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, only \n
   \label{tab:reportedSDGs}
   \begin{tabular}{l l L{4cm} L{4cm}}
     \toprule
-    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Title}\\
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} (if present)\\
     \midrule
 "3" & diva2:2114728 & Biomechanical Comparison of Diagonal Stride Cross-Country Skiing & 
 A Wearable Sensor-Based Analysis Across Snow, Treadmill, and Asphalt Conditions\\
@@ -473,18 +470,18 @@ A Wearable Sensor-Based Analysis Across Snow, Treadmill, and Asphalt Conditions\
 "3" & diva2:2086549 & Energy Analysis of Prosthetic in the Lower Extremity\\
 "3, 12, 13" & diva2:2119699 & Evaluating the Environmental Impacts of Reprocessed Single-Use Endoscopes through a Unified Life Cycle Assessment Framework\\
 "3, 8, 9" & diva2:2101258 & Influence of Body on Head Kinematics in Simulated Work-Related Fall Accidents\\
-"7, 11, 13" & diva2:2102540 & Optimization and Comparison of Control Strategies for Electric Vehicle Charging in Housing Cooperatives with Limited Main Fuse Capacity & A Simulation-Based Study of Peak Power, Charging Time, Fairness, and User Benefit \\
-"7, 9" & diva2:2102563 & Robust Monitoring of Degraded Battery Connections in UPS Systems & Development and Laboratory Verification of a Low-Cost Electrical-Thermal Prototype \\
-"3" & diva2:2000997 & YouRPOC - Youth Racing MaxSafety: Youth’s Ski Helmet Study & A Methodology for Mapping and Quantifying Head Impacts in Youth Alpine Skiing \\
+"7, 11, 13" & diva2:2102540 & Optimization and Comparison of Control Strategies for Electric Vehicle Charging in Housing Cooperatives with Limited Main Fuse Capacity & A Simulation-Based Study of Peak Power, Charging Time, Fairness, and User Benefit\\
+"7, 9" & diva2:2102563 & Robust Monitoring of Degraded Battery Connections in UPS Systems & Development and Laboratory Verification of a Low-Cost Electrical-Thermal Prototype\\
+"3" & diva2:2000997 & YouRPOC - Youth Racing MaxSafety: Youth’s Ski Helmet Study & A Methodology for Mapping and Quantifying Head Impacts in Youth Alpine Skiing\\
     \bottomrule
   \end{tabular}
 \end{table}
 \FloatBarrier
 \clearpage
 
-\section{SDGs in DiVA abstracts}
+\section{SDGs in DiVA abstracts or titles}
 \label{sec:explictMentionInAbstract}
-Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{28} have \glspl{SDG} reported in \gls{DiVA} or \num{48} have an explicit mention of \glspl{SDG} in the abstracts; see \Cref{tab:explicitSDGs}.
+Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{27} have \glspl{SDG} explicitly in the abstract(s) in \gls{DiVA} [shown first in \Cref{tab:explicitSDGs}] and \num{47} have an explicit mention of \glspl{SDG} in the abstracts or titles [the latter part of \Cref{tab:explicitSDGs} - with each of the entries separated by a horizontal rule]. Note that in the latter part of the table there are entries with \enquote{none}, \enquote{(implicitly)}, \enquote{(possibly)}, and \enquote{considered 15 different (unspecified) \glspl{SDG}} or other text in the \glspl{SDG} column; these represent theses where the term \gls{SDG} or \glspl{SDG} is given in the abstract or title, but no specific \glspl{SDG} was identified by the author. The indications \enquote{(implicitly)} and \enquote{(possibly)} are based on my reading of the title, abstract, and keywords (often with the help of my dual-language classifier script).
 
     
 
@@ -492,18 +489,18 @@ Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{28
   \caption{Explicit mention of SDGs (excluding those already shown in \Cref{tab:reportedSDGs})}
   \label{tab:explicitSDGs}\\
     \toprule
-    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} \\
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} (if present)\\
     \midrule
     \endfirsthead
 
-    \multicolumn{4}{@{}l}{\tablename\ \thetable{} -- \textit{Continued from previous page}} \\
+    \multicolumn{4}{@{}l}{\tablename\ \thetable{} -- \textit{Continued from previous page}}\\
     \toprule
-    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} \\
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle}\\
     \midrule
     \endhead
 
     \midrule
-    \multicolumn{4}{r@{}}{\textit{Continued on next page}} \\
+    \multicolumn{4}{r@{}}{\textit{Continued on next page}}\\
     \endfoot
 
     \bottomrule
@@ -513,15 +510,15 @@ Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{28
 7 & diva2:1776501 & Electricity Access in Botswana; Analysis of the On-Grid Electrification and the Viability of Residential Solar PV\\
 7 & diva2:1344097 & Energy Access for the Most Vulnerable Groups & A Study on the Long-Term Effects of Energy Access in a Refugee Camp Context with Inclusion of the Host Community\\
 7 & diva2:1774357 & Establishing the Interlinkages between Sustainable Development Goals (SDGs) and Energy projects\\
-6 & diva2:1290317 & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
+6 & diva2:1295795 & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
+6 & diva2:1290317 [duplicate of diva2:1295795] & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
 8, 12 & diva2:1687946 & Indicators for Evaluating End-of-life Recovery Strategies - Circular Economy & Drivers and Barriers for Implementation\\
 7 & diva2:1535132 & Indonesian Rural Electrification & What is the most sustainable solution?\\
-2, 3, 7, 9, 10, 15 & diva2:1670024 Interconnections between the Circular Economy and the Sustainable Development Goals (SDGs), asystematic study\\
+2, 3, 7, 9, 10, 15 & diva2:1670024 & Interconnections between the Circular Economy and the Sustainable Development Goals (SDGs), a systematic study\\
 7 & diva2:1238696 & Modelling the national electricity system of Rwanda & Contribution to the achievement of Sustainable Development Goal 7\\
 7 & diva2:1238578 & Modelling the power system of Bolivia in order to support the achievement of SDG7\\
 1, 7, 11, 13 & diva2:1773418 & Optimization of an energy system in rural Thailand\\
-1, 2, 11 & diva2:1693410 & Alberga Agricultural Cooperative: Community Center, Vegetable Farming &amp; Market\\
-6 & diva2:1295795 & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
+1, 2, 11 & diva2:1693410 & Alberga Agricultural Cooperative: Community Center, Vegetable Farming \& Market\\
 2, 3, 7, 11, 13 & diva2:1736795 & Research on the Hydrothermal Conversion of Xylose Catalysed by CO2-H2O into Furfural\\
 7 & diva2:1466950 & Techno-economic analysis of implementing energy-efficiency and alternative fuels in Indonesia using OSeMOSYS\\
 7, 13 & diva2:1372816 & The OSeMOSYS teaching kit – an example of open educational resources to support sustainable development\\
@@ -542,13 +539,13 @@ mentions SDGs in the subtitle and SDG in the abstracts & diva2:1128311 & A Futur
 \hline
 Mentions SDGs in the keywords &  diva2:1881359 & A Multimethod Assessment of Carbon Capture and Storage Possibilities in Sweden\\
 \hline
-mentions SDGs & diva2:1591668 & BIM och digitalisering i byggprocessen & Automatisering av kostnadskalkylsberäkning i projekteringfasen\\
+mentions SDGs & diva2:1591668 & BIM och digitalisering i byggprocessen & Automatisering av kostnadskalkylsberäkning i projekteringfasen\\
 \hline
 says that 5 of the SDGs have been chosen, but does not say which & diva2:1626140 & BIM with Building Sustainability Relating Sustainable Development Goals (SDGs) to simulations\\
 \hline
 1, 10, 11 &   diva2:1978148 & Economic and Social Impacts of Small-Scale Rental Housing & A Case Study in Langa Township, Cape Town, South Africa\\
 \hline
-studies SDGs versus Anthropocene Traps (ATs) & diva2:2042948 & Empirical Links Between Sustainable Development Goals and Anthropocene Traps & A Global Analysis of National Trajectories and Their Implications for a Post‑2030 Agenda\\
+studies SDGs versus Anthropocene Traps (ATs) & diva2:2042948 & Empirical Links Between Sustainable Development Goals and Anthropocene Traps & A Global Analysis of National Trajectories and Their Implications for a Post-2030 Agenda\\
 \hline
 12 & diva2:1485244 & EVALUATING THE REVERSE LOGISTICS AND VEHICLE ROUTING OF CLOTHES & A CASE STUDY FOR THE SWEDISH RED CROSS\\
 \hline
@@ -570,17 +567,17 @@ implementing the framework “Sustainable Development Goals Impact Assessment Fr
 \hline
 (implicitly) 6 &  diva2:1578892 & The superior option for stormwater management & A case study of Årstafältet\\
 \hline
-3 (Target 3.4 and Target 3.8), 9 & diva2:1992310 & The ergonomic challenges of transcutaneous auricular vagus nerve stimulation (taVNS) devices \\
+3 (Target 3.4 and Target 3.8), 9 & diva2:1992310 & The ergonomic challenges of transcutaneous auricular vagus nerve stimulation (taVNS) devices\\
 \hline
-2 &  diva2:1642811 & The plant pathogen inhibition ability of enzyme-secreting \textit{C. pinensis} and its future application in food production \\
+2 &  diva2:1642811 & The plant pathogen inhibition ability of enzyme-secreting \textit{C. pinensis} and its future application in food production\\
 \hline
 none & diva2:1709486 & Entering to the Japanese market with a sustainability valued product & sustainability awareness and media landscape in Japan\\
 \hline
 none  & diva2:1374217 & Holistic Sustainability Transformation \& Addressing Impacts on Global Biodiversity Integrity & Incumbent Nordic Media Companies\\
 \hline
-9 & diva2:1727830 & Sustainability Evaluation of Transformer Insulating Liquid against UN SDGs \\
+9 & diva2:1727830 & Sustainability Evaluation of Transformer Insulating Liquid against UN SDGs\\
 \hline
-(implicitly) 9 & diva2:1689053 & Sustainability enhancement aimed at assembly processes within large manufacturing industry \\
+(implicitly) 9 & diva2:1689053 & Sustainability enhancement aimed at assembly processes within large manufacturing industry\\
 \hline
 (possibly) 7   & diva2:1694091 & Analysis of Costs and Emissions Related to Microgrid Electricity Generation in Mae Sariang & A Minor Field Study in Thailand\\
 \hline
@@ -592,15 +589,13 @@ none & diva2:1997371 & Barriers to Total Productive Maintenance in Small Island 
 \hline
 7, 13 &  diva2:2008136 & Design and Optimization of a Containerized Small-Scale Polygeneration System for Emergency Camps & A Case Study in Nepal Kathmandu\\
 \hline
-7, 13 & diva2:1587316 & Design of a Polygeneration system in Filipinas ETCR, Colombia \\
+7, 13 & diva2:1587316 & Design of a Polygeneration system in Filipinas ETCR, Colombia\\
 \hline
-(implicitly) 9 & diva2:1672668 & Developing an Infrastructure Index in Accordance with Investor Expectations \\
+(implicitly) 9 & diva2:1672668 & Developing an Infrastructure Index in Accordance with Investor Expectations\\
 \hline
 7 & diva2:1449933 & Energy Access for Sustainable Development & A Case Study on Kibera, Kenya\\
 \hline
-considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the interactions between the Sustainable Development Goals and biowaste valorization: Insights from the Swedish context  \\
-\hline
-7 & diva2:1774357 & Establishing the Interlinkages between Sustainable Development Goals (SDGs) and Energy projects\\
+considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the interactions between the Sustainable Development Goals and biowaste valorization: Insights from the Swedish context\\
 \hline
 6, 7  & diva2:1435267 & Feasibility Study for Production of Biogas from Wastewater and Sewage Sludge & Development of a Sustainability Assessment Framework and its Application\\
 \hline
@@ -635,75 +630,55 @@ considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the in
 3, 8, 9, 10, 11, 12, 13, 14, 15, 17 (see Figure 10 on page 28) & diva2:1360214 & Operationalizing the SDGs in a Systems Engineering Framework for ship design concept studies\\
 \end{longtable}
 \clearpage
-\begin{comment}
-\section{Case studies}
-\label{sec:CaseStudies}
-
-\clearpage
-\end{comment}
 
 \section{Use of AI}
 \label{sec:UseofAI}
 
-Google's Gemini was used\footnote{Via my own personal subscription.} throughout this study to assist in drafting, revising, and critiquing the text and enforce consistent usage of \LaTeX{} macros.
+Google's Gemini was used\footnote{Via my own personal subscription.} throughout this study to assist in drafting, revising, and critiquing the text and to enforce consistent usage of my \LaTeX{} macros.
 
 Note that \textbf{no} \gls{LLM} was trained or fine-tuned on the \gls{DiVA} corpus; rather, Gemini assisted in refining the lexicon and rule-based Python classifier (\texttt{sdg\_classifier\_dual\_language.py}) and identifying missing English and Swedish domain terms surfaced by the corpus-audit scripts. The author reviewed and verified all code modifications, lexicon additions, and textual revisions.
 
-\clearpage
 \section{Limitations}
 \label{sec:Limitations}
-A major limitation is that very few of the first- and second-cycle theses have \glspl{SDG} information as metadata. Some theses mention \gls{SDG} or \glspl{SDG} in the abstract; however, very few explicitly identify the relevant \glspl{SDG} by number.
+A major limitation is that very few first- and second-cycle theses include \glspl{SDG} information as metadata. Some theses mention \gls{SDG} or \glspl{SDG} in the abstract; however, very few explicitly identify the relevant \glspl{SDG} by number.
+
+Additionally, there were duplicate/cross-posted DiVA records; however, I have \textbf{not} attempted to manually reduce the counts to eliminate the effect of the duplicates.
+
+The total set of theses included older theses that were written before the introduction of \glspl{SDG}. Specifically, \num{39726} of the \gls{DiVA} records are theses entered into \gls{DiVA} before 2024; thus \num{5872} were entered in 2024 or later.
 
 \section{Conclusions}
 \label{sec:Conclusions}
 
-
-\section{Future Work}
-\label{sec:FutureWork}
-
-\begin{comment}
-    
+Very few \gls{DiVA} entries have the \glspl{SDG} metadata entered. Only a small fraction of theses have an explicit indication of specific \glspl{SDG} in the title, subtitle, abstract, or keywords (in either English or Swedish); and most of these have not been reported in the \glspl{SDG} metadata field in \gls{DiVA}.
 
 \clearpage
 \section{Recommendations}
 \label{sec:recommendations}
 This section presents recommendations based on observations from this study to improve the quality of \glspl{SDG}.
 
-\Needspace*{15\baselineskip}
+\Needspace*{10\baselineskip}
 \subsection{For Authors}
 
-\begin{recommendation}[]
-\label{rec:explicitScope}
-
-\end{recommendation}
-
-\begin{recommendation}[]
-\label{rec:NotForSignalingDualUse}
-
-\end{recommendation}
-
-\begin{recommendation}[]
+\begin{recommendation}[Report the actual SDGs that the thesis supports]
 \label{rec:EnsureSpecificSDGs}
-
+Be explicit about which \glspl{SDG} (if any) the thesis supports.
 \end{recommendation}
 
+\Needspace*{10\baselineskip}
+\subsection{For DiVA administrators}
 
-
-
-\Needspace*{14\baselineskip}
-\subsection{For Supervisors, Repository Managers, and KTH Library}
-
-\begin{recommendation}[]
+\begin{recommendation}[Enter the relevant SDGs into the DiVA record]
 \label{rec:blankValidAndAudit}
-
+Where there are relevant SDGs identified by the author, ensure that these are entered into the \glspl{SDG} metadata field.
 \end{recommendation}
 
-\begin{recommendation}[]
+\Needspace*{10\baselineskip}
+\subsection{For KTH Library}
+\begin{recommendation}[Eliminate duplicate DiVA entries]
 \label{rec:divaQualityControl}
-
+Check for and then remove duplicate entries.
 \end{recommendation}
 
-\end{comment}
 
 
 \clearpage
