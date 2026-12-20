@@ -1,0 +1,721 @@
+% There are two versions of this document that one can select:
+\newif\iflongversion
+% \longversiontrue  % Uncomment this for the LONG version
+\longversionfalse % Uncomment this for the SHORT version
+
+% Input file generators before \documentclass
+\input{lib/ext-eprint-dbx}
+% Emit local LDF shims before packages load
+\input{lib/datatool-ldf}
+
+\RequirePackage{comment}
+%\begin{comment}
+%Added the following to support accessibility as per European Accessibility Act (EAA) and European Standard for Accessibility (EN 301 549)
+% Unfortunately, tagging is not compatible with lstlisting
+\DocumentMetadata{%tagging=on,
+    %tagging-setup={math/setup=mathml-SE},
+    pdfstandard=ua-2,
+    lang=en-US
+    }
+%\end{comment}
+
+\documentclass{article}
+% Load datatool and babel/polyglossia
+
+% include a variety of packages that are useful
+\input{lib/includes}
+
+% Language setting
+% Replace `english' with e.g. `spanish' to change the document language
+\usepackage[swedish, main=english, provide+=*]{babel}
+\input{lib/defines}  % load some additional definitions to make writing more consistent
+
+% Set page size and margins
+\usepackage[a4paper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+
+    \babelfont{rm}{TeX Gyre Termes}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{md}{n}{<->sub * TeXGyreTermes(0)/m/n}{}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{sb}{n}{<->ssub * TeXGyreTermes(0)/b/n}{}
+    \DeclareFontShape{TU}{TeXGyreTermes(0)}{sb}{it}{<->ssub * TeXGyreTermes(0)/b/it}{}
+  
+    %\setsansfont{TeX Gyre Heros}   %% Helvetica like font
+    \babelfont{sf}{TeX Gyre Heros}
+    %\setmonofont[Ligatures={NoCommon}, Numbers={Lining,Monospaced}]{TeX Gyre Cursor}  %% Courier like font
+    \babelfont{tt}{TeX Gyre Cursor}
+
+    \babelprovide[import, onchar=ids fonts]{greek}
+    \babelprovide[import, onchar=ids fonts]{russian}
+    \babelfont[greek, russian]{rm}[
+    % Assuming the fonts are in a place TeX can find them,
+    Extension = .ttf,
+    UprightFont = NotoSerif-Regular,
+    BoldFont = NotoSerif-Bold,
+    ItalicFont = NotoSerif-Italic,
+    BoldItalicFont = NotoSerif-BoldItalic,
+    Language=Default
+]{NotoSerifCustom} % Use a custom internal name   
+
+\usepackage{mathtools}
+\usepackage[warnings-off={mathtools-colon,mathtools-overbracket}]{unicode-math}
+% The [version=bold, FakeBold=1.2] is to avoid a warning about the lack of a bold font
+%\setmathfont{TeX Gyre Pagella Math}[version=bold, FakeBold=1.2] %% a font for math
+\setmathfont{STIX Two Math}[version=normal]
+
+\newfontfamily{\NotoSansFont}[Ligatures=TeX,
+Extension = .ttf,
+    UprightFont = NotoSans-Regular,
+    BoldFont = NotoSans-Bold,
+    ItalicFont = NotoSans-Italic,
+    BoldItalicFont = NotoSans-BoldItalic
+    ]{NotoSansCustomA}
+    
+\newfontfamily{\NotoSerifFont}[Ligatures=TeX,
+Extension = .ttf,
+    UprightFont = NotoSerif-Regular,
+    BoldFont = NotoSerif-Bold,
+    ItalicFont = NotoSerif-Italic,
+    BoldItalicFont = NotoSerif-BoldItalic
+    ]{NotoSerifCustomA}
+
+\newfontfamily{\DejaVuSansFont}[Ligatures=TeX,]{DejaVu Sans}
+
+% A font to be used in minted listings
+\newfontfamily{\ListingMono}{Noto Sans Mono}[Ligatures=ResetAll]
+
+% fonts for various symbols
+\newfontfamily{\NotoSansSymbolsFont}{Noto Sans Symbols}[Ligatures=ResetAll]
+\newfontfamily{\NotoSansSymbolsTwoFont}{Noto Sans Symbols 2}[Ligatures=ResetAll]
+
+\usepackage{newunicodechar}
+
+\newunicodechar{^^^^fffd}{\iffontchar\font`^^^^fffd ^^^^fffd\else{{\NotoSansFont ^^^^fffd}}\fi} % REPLACEMENT CHARACTER - �
+\newunicodechar{^^^^25a1}{\iffontchar\font`^^^^25a1 ^^^^25a1\else{{\NotoSansFont ^^^^25a1}}\fi} % WHITE SQUARE - □
+
+\newfontfamily\mystixmathfont{STIX Two Math}
+\newsavebox{\lstbreakbox}
+\sbox{\lstbreakbox}{\textcolor{red}{\ensuremath{\mystixmathfont ↪}}\space}
+
+% Define the takeaway environment
+\newtcolorbox{takeaway}[1][]{
+  colback=orange!5!white,    % Background color (light orange)
+  colframe=orange!75!black,  % Border color
+  coltitle=white,            % Title text color
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  enhanced,
+  breakable,                 % Allows the box to span across pages
+  title={Key Observation\ifstrempty{#1}{}{: #1}}
+}
+
+\newtcolorbox{subtakeaway}[1][]{
+  colback=orange!5!white,    % Background color (light orange)
+  colframe=orange!75!black,  % Border color
+  coltitle=white,            % Title text color
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=5pt,
+  bottom=5pt,
+  enhanced,
+  breakable,                 % Allows the box to span across pages
+  title={Key Observation\ifstrempty{#1}{}{: #1}}
+}
+
+\newtcolorbox{casestudy}[1][]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  title={\S\thesubsubsection\,Case Study\ifstrempty{#1}{}{: #1}},
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow
+}
+
+% Define the counter and format its printed representation (e.g., Section.Number) and ensure it resets at every \section
+\newcounter{casestudyCounter}[section]
+\renewcommand{\thecasestudyCounter}{\thesection.\arabic{casestudyCounter}}
+
+% 2. Update the tcolorbox definition using 'code={\refstepcounter{...}}' to step and print the counter safely
+\newtcolorbox{casestudySection}[1][]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  code={%
+    \refstepcounter{casestudyCounter}%
+    \phantomsection
+    \addcontentsline{toc}{subsection}{%
+      Case Study \arabic{casestudyCounter}\ifstrempty{#1}{}{: #1}%
+    }%
+  },
+  title={\S\thesection\,Case Study \arabic{casestudyCounter}\ifstrempty{#1}{}{: #1}},
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow,
+  breakable=true,
+  before upper={%
+    \hyphenpenalty=100
+    \exhyphenpenalty=100
+    \tolerance=9999
+    \emergencystretch=3em
+  }
+}
+\begin{comment}
+\newtcolorbox{casestudySection}[1][]{
+  colback=blue!5!white,
+  colframe=blue!75!black,
+  code={\refstepcounter{casestudyCounter}},
+  title={\S\thesection\,Case Study \arabic{casestudyCounter}\ifstrempty{#1}{}{: #1}},
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow,
+  breakable=true,
+  before upper={%
+    \hyphenpenalty=100
+    \exhyphenpenalty=100
+    \tolerance=9999
+    \emergencystretch=3em
+  }
+}
+\end{comment}
+
+
+
+% 1. Define the counter
+\newcounter{reccount}
+% 2. Define the recommendation box
+\newtcolorbox{recommendation}[1][]{
+  colback=kth-lightblue!5!white,
+  colframe=kth-lightblue!75!black,
+  % The 'code' key increments the counter before the box is drawn
+  code={\refstepcounter{reccount}},
+  % The title now includes the counter value
+  title={Recommendation \thereccount\ifstrempty{#1}{}{: #1}}, % add optional argument
+  fonttitle=\bfseries,
+  enhanced,
+  drop shadow
+}
+
+
+\usepackage{fancyvrb,fvextra}
+\usepackage{csquotes}               %% Recommended by biblatex
+
+% Input centralized biblatex configuration
+\input{lib/biblatex-and-friends}
+
+\addbibresource{references.bib}
+
+\usepackage{hyperref}
+\hypersetup{colorlinks=true,
+allcolors=blue,
+ plainpages=false,
+                        % PDF related options
+ unicode=true,          % Unicode encoded PDF strings
+ pdfencoding=auto,      % for unicode in 
+}
+
+\usepackage[all]{hypcap}	%% prevents an issue related to hyperref and caption linking
+
+\usepackage[acronym, style=super, section=section, toc=false, nonumberlist, nomain, nopostdot=true, notranslate]{glossaries-extra}
+
+% Libraries that should be included after hyperref
+\usepackage{doi}
+\usepackage{cleveref}
+% Define cleveref formatting
+\crefname{casestudyCounter}{Case Study}{Case Studies}
+\Crefname{casestudyCounter}{Case Study}{Case Studies}
+\crefname{reccount}{Recommendation}{Recommendations}
+\Crefname{reccount}{Recommendation}{Recommendations}
+
+\usepackage{metalogo}   % for \XeLaTeX and \LuaLaTeX logos
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+
+\lstdefinelanguage{BibTeX}{
+ basicstyle=\footnotesize\ttfamily,
+  keywordstyle=\color{blue}\bfseries,      % @InProceedings in Blue
+  keywordstyle=[2]\color{darkgray},       % author, title, etc. in Gray
+  stringstyle=\color{red},                 % "Values" in Red
+  commentstyle=\color{green!50!black},
+  showstringspaces=false,
+  breaklines=true,
+  postbreak=\usebox{\lstbreakbox},
+  keywords={%
+    @article,@book,@collectedbook,@conference,@electronic,@ieeetranbstctl,%
+    @inbook,@incollectedbook,@incollection,@injournal,@inproceedings,%
+    @manual,@mastersthesis,@misc,@patent,@periodical,@phdthesis,@preamble,%
+    @proceedings,@standard,@string,@techreport,@unpublished%
+  },
+  % Entry fields/keys (e.g., author, title)
+  keywords=[2]{%
+    address,author,booktitle,chapter,edition,editor,howpublished,institution,%
+    journal,key,month,note,number,organization,pages,publisher,school,%
+    series,title,type,volume,year%
+  },
+  comment=[l][\itshape]{@comment},
+  sensitive=false,
+  % String handling
+  morestring=[b]",      % Matches "double quotes"
+  % morestring=[s]{\{}{\}}  % The correct way to handle {balanced braces}
+  % FIX: use moredelim with a style argument and escaped braces
+  % moredelim=[s][\color{red}]{\{}{\}}
+}
+
+%
+% The commands below are to configure JSON listings
+% 
+% format for JSON listings
+\colorlet{punct}{red!60!black}
+\definecolor{delim}{RGB}{20,105,176}
+\definecolor{numb}{RGB}{106, 109, 32}
+\definecolor{string}{RGB}{0, 0, 0}
+
+\lstdefinelanguage{json}{
+    numbers=none,
+    numberstyle=\small,
+    frame=none,
+    rulecolor=\color{black},
+    showspaces=false,
+    showtabs=false,
+    breaklines=true,
+    postbreak=\usebox{\lstbreakbox},
+    breakatwhitespace=true,
+    basicstyle=\ListingMono\small,
+    extendedchars=false,
+    upquote=true,
+    morestring=[b]",
+    stringstyle=\color{string},
+    literate=
+     *{0}{{{\color{numb}0}}}{1}
+      {1}{{{\color{numb}1}}}{1}
+      {2}{{{\color{numb}2}}}{1}
+      {3}{{{\color{numb}3}}}{1}
+      {4}{{{\color{numb}4}}}{1}
+      {5}{{{\color{numb}5}}}{1}
+      {6}{{{\color{numb}6}}}{1}
+      {7}{{{\color{numb}7}}}{1}
+      {8}{{{\color{numb}8}}}{1}
+      {9}{{{\color{numb}9}}}{1}
+      {:}{{{\color{punct}{:}}}}{1}
+      {,}{{{\color{punct}{,}}}}{1}
+      {\{}{{{\color{delim}{\{}}}}{1}
+      {\}}{{{\color{delim}{\}}}}}{1}
+      {\[}{{{\color{delim}{\[}}}}{1}
+      {\]}{{{\color{delim}{\]}}}}{1}
+      {’}{{\char13}}1,
+}
+
+\newtcolorbox{llmoutput}[1][]{
+  colback=violet!4!white,
+  colframe=violet!75!black,
+  coltitle=white,
+  fonttitle=\bfseries,
+  sharp corners,
+  boxrule=0.5pt,
+  left=10pt,
+  right=10pt,
+  top=6pt,
+  bottom=6pt,
+  enhanced,
+  breakable,
+  title={Google Gemini Response\ifstrempty{#1}{}{: #1}},
+  before upper={%
+    \hyphenpenalty=100
+    \exhyphenpenalty=100
+    \tolerance=9999
+    \emergencystretch=3em
+  }
+}
+
+\makeglossaries
+\input{lib/acronyms} 
+
+\newcommand{\dname}[1]{\textbf{#1}}
+\newcommand{\fname}[1]{\texttt{#1}}
+% for help in formatting ISBN by keeping the ISBN string together unless it would result in an Overfull box and to set the text using \urlstyle{tt}
+\newcommand{\formatISBN}[1]{\nolinkurl{#1}}
+
+% define a left aligned table cell that is ragged right
+%\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}p{#1}}
+
+% Check for placeholder references
+% Emit a prominent compiler warning and visual marker during the build if a placeholder survives
+% Preamble configuration for placeholder detection
+% 1. Intercept standard bibliography lists
+\AtEveryBibitem{%
+  \iffieldundef{placeholder}{}{%
+    \PackageWarning{biblatex}{Placeholder reference '\thefield{entrykey}' detected: \thefield{placeholder}}%
+    \textcolor{red}{\textbf{[\textsc{Unresolved Placeholder:} \thefield{placeholder}]}}\addperiod\space
+  }%
+}
+
+% 2. Intercept inline citations (including \fullcite and \footfullcite)
+\AtEveryCitekey{%
+  \iffieldundef{placeholder}{}{%
+    \textcolor{red}{\textbf{[\textsc{Unresolved Placeholder:} \thefield{placeholder}]}}\addperiod\space
+  }%
+}
+
+% set date and time information in ISO format
+\DTMsetstyle{iso}
+
+\title{Observations on SDGs for GRU theses\\[0.2em]\smaller{}Largely unreported in DiVA}
+\author{Gerald Q. Maguire Jr.}
+\date{\DTMtoday}
+
+\begin{document}
+
+
+\maketitle
+\pagenumbering{roman}
+\setcounter{page}{1}
+\begin{abstract}
+This report concerns the assignment of U.N. \glspl{SDG} for GRU theses from \gls{KTH} that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} theses, only \num{8} have \glspl{SDG} reported in DiVA.
+
+
+\end{abstract}
+\clearpage
+\tableofcontents
+
+\glsresetall  % Any use of an acronym will be spelled out on first use
+\clearpage
+\pagenumbering{arabic}
+\setcounter{page}{1}
+\section{Introduction}
+\label{sec:intro}
+
+This report concerns the assignment of U.N. \glspl{SDG} for 
+first- and second-cycle theses at \gls{KTH}; more specifically, it considers those that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} theses, only \num{8} have \glspl{SDG} reported in DiVA. For details see \Cref{sec:actualData}.
+
+Since 2022, \gls{DiVA} has offered support for authors to indicate relevant \glspl{SDG} for their publication when entering metadata into \gls{DiVA}. A key purpose of identifying \glspl{SDG} is to help readers find relevant work for specific \glspl{SDG}. A secondary purpose is to support rankings and other external evaluations that track institutional efforts regarding \glspl{SDG}.
+
+Impatient readers may want to skip directly to the \textbf{Conclusions} in \Cref{sec:Conclusions} and \textbf{Recommendations} in \Cref{sec:recommendations}.
+
+\subsection{Document Objectives}
+\label{sec:intro_structure}
+There are several major objectives for this document:
+\begin{itemize}
+    \item Assess the current use of \glspl{SDG} for first- and second-cycle theses.
+    \item Encourage the reporting of \glspl{SDG} for first- and second-cycle theses. This is to serve two purposes:
+    \begin{enumerate}
+        \item For pedagogic reasons: To encourage students to think about the \glspl{SDG} in keeping with the legal and degree requirements.
+        \item To make it easier for others to find relevant theses.
+    \end{enumerate}
+\end{itemize}
+
+\subsection{Terminology}
+\label{sec:Terminology}
+The \gls{UN} \glspl{SDG} are defined in a resolution~\cite{un2015transforming} and their purpose is summarized below:
+\begin{quote}
+The 2030 Agenda for Sustainable Development, adopted by all United Nations Member States in 2015, provides a shared blueprint for peace and prosperity for people and the planet, now and into the future. At its heart are the 17 Sustainable Development Goals (SDGs), which are an urgent call for action by all countries - developed and developing - in a global partnership. They recognize that ending poverty and other deprivations must go hand-in-hand with strategies that improve health and education, reduce inequality, and spur economic growth – all while tackling climate change and working to preserve our oceans and forests.
+\end{quote}
+\begin{flushright}
+-- \href{https://sdgs.un.org/goals}{https://sdgs.un.org/goals}
+\end{flushright}
+
+The \glspl{SDG} are designed as \textit{universal policy objectives and outcomes}. They are \textbf{not} prescriptive about tools or technologies. In this work, we focus only on \textbf{direct} contributions to the \glspl{SDG}, not indirect ones (using the distinction between direct and indirect contributions as per~\cite{armitage_mapping_2020}).
+
+\subsection{Context}
+\label{sec:context}
+
+
+
+\section{Methodology}
+\label{sec:Methodology}
+This project extracted the \gls{SDG} notes available via \gls{DiVA} on 15 December 2026 using a Jupyter notebook. The data was collected by exporting \gls{MODS} files for the following types of publications: \enquote{bookReview}, \enquote{comprehensiveDoctoralThesis}, \enquote{review}, \enquote{monographDoctoralThesis}, \enquote{article}, \enquote{comprehensiveLicentiateThesis}, \enquote{artisticOutput}, \enquote{monographLicentiateThesis}, \enquote{book}, \enquote{manuscript}, \enquote{chapter}, \enquote{other}, \enquote{collection}, \enquote{patent}, \enquote{conferencePaper}, \enquote{report}, \enquote{conferenceProceedings}, \enquote{studentThesis}, and \enquote{dissertation}. The \gls{MODS} \gls{XML} was parsed and the publications inserted into a Python Pandas DataFrame. Metadata (titles, subtitles, keywords, abstracts, and identified \glspl{SDG} from the \gls{DiVA} data) for \enquote{studentThesis} publications was exported in \gls{JSON} format.
+
+\textbf{NB:} The naming of the files is in the form \fname{t\_\{document\_number\}.json}, but the \texttt{document\_number} has no meaning --- it is simply to give each file a unique name.
+
+\subsection{Focus}
+\label{sec:focus}
+
+The primary focus of this study was to identify current \glspl{SDG} usage. This has two parts: \first \glspl{SDG} explicitly reported in the \gls{DiVA} record and \Second abstracts that explicitly mention \glspl{SDG}.
+
+A secondary focus was to estimate the \glspl{SDG} that could have been reported.
+
+A script, \fname{sdg\_classifier\_dual\_language.py}, is available in the \dname{scripts} directory of the GitHub project \url{https://github.com/gqmaguirejr/KTH-3rd-cycle-template-restructured--testing} and was used to process the extracted metadata. In doing so, I used the Three-Tier Suggestion Precedence described in \Cref{sec:threeTierSuggestionPrecedence}.
+
+\Needspace*{15\baselineskip}
+\subsection{Three-Tier Suggestion Precedence}
+\label{sec:threeTierSuggestionPrecedence}
+When generating a \texttt{Suggested 'SDGs' value}, the dual-language classifier applies a strict three-tier precedence hierarchy:
+\begin{equation*}
+  \text{In-text explicit declarations} \;>\; \text{Pre-existing file metadata} \;>\; \text{Unscoped keyword inference}.
+\end{equation*}
+Specifically, if the abstract or keywords contain explicit author declarations (\eg \enquote{SDG~13}), the classifier scopes its suggestion to those declared goals; otherwise, if the input \gls{JSON} record already contains a non-empty \texttt{"SDGs"} field based on collected \gls{SDG} notes from a \gls{DiVA} record, it preserves those pre-assigned goals (\enquote{Scoped to pre-assigned SDGs in metadata}); and only when neither source is present does it fall back to the top-$k$ keyword-inferred goals meeting the minimum hit threshold ($\ge \texttt{--min-hits}$, by default this is \num{2}). This conservative design prevents automated batch runs from silently overwriting curated repository metadata, while the full 17-element \texttt{Match Vector} and \texttt{Top Keyword Matching Goals} breakdown are always computed and output so that zero-evidence self-deposit errors or omitted co-primary goals remain immediately visible during audit review.
+
+\subsection{Scope Boundaries}
+\label{sec:scope_boundaries}
+
+Verifying the validity of a \gls{SDG} --- confirming whether the identified \gls{SDG} was actually relevant to the \textit{body} of the publication was considered outside the scope of this study. In this study, relevance was assessed based upon titles, subtitles, keywords, and abstracts.
+
+Furthermore, this study does not identify individual authors or \gls{DiVA} administrators. Note that all metadata for these types of theses is now reported only by \gls{DiVA} administrators.
+
+
+\section{DiVA reported SDGs}
+\label{sec:actualData}
+Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, only \num{8} have \glspl{SDG} reported in \gls{DiVA}, see \Cref{tab:reportedSDGs}.
+
+\begin{table}[!ht]
+  \centering
+  \caption{DiVA Reported SDGs}
+  \label{tab:reportedSDGs}
+  \begin{tabular}{l l L{4cm} L{4cm}}
+    \toprule
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Title}\\
+    \midrule
+"3" & diva2:2114728 & Biomechanical Comparison of Diagonal Stride Cross-Country Skiing & 
+A Wearable Sensor-Based Analysis Across Snow, Treadmill, and Asphalt Conditions\\
+"3, 9, 10" & diva2:2043363 & Developing and Evaluating a Mobile Health App as Dietary Support for Older Adults & A User-Centered Design Study\\
+"3" & diva2:2086549 & Energy Analysis of Prosthetic in the Lower Extremity\\
+"3, 12, 13" & diva2:2119699 & Evaluating the Environmental Impacts of Reprocessed Single-Use Endoscopes through a Unified Life Cycle Assessment Framework\\
+"3, 8, 9" & diva2:2101258 & Influence of Body on Head Kinematics in Simulated Work-Related Fall Accidents\\
+"7, 11, 13" & diva2:2102540 & Optimization and Comparison of Control Strategies for Electric Vehicle Charging in Housing Cooperatives with Limited Main Fuse Capacity & A Simulation-Based Study of Peak Power, Charging Time, Fairness, and User Benefit \\
+"7, 9" & diva2:2102563 & Robust Monitoring of Degraded Battery Connections in UPS Systems & Development and Laboratory Verification of a Low-Cost Electrical-Thermal Prototype \\
+"3" & diva2:2000997 & YouRPOC - Youth Racing MaxSafety: Youth’s Ski Helmet Study & A Methodology for Mapping and Quantifying Head Impacts in Youth Alpine Skiing \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+\clearpage
+
+\section{SDGs in DiVA abstracts}
+\label{sec:explictMentionInAbstract}
+Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{62} have \glspl{SDG} reported in \gls{DiVA} or have an explicit mention of \glspl{SDG} in the abstracts; see \Cref{tab:explicitSDGs}.
+
+    
+
+\begin{longtable}{L{3cm} L{2.4cm} L{4cm} L{4cm}}
+  \caption{Explicit mention of SDGs (excluding those already shown in \Cref{tab:reportedSDGs})}
+  \label{tab:explicitSDGs}\\
+    \toprule
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} \\
+    \midrule
+    \endfirsthead
+
+    \multicolumn{4}{@{}l}{\tablename\ \thetable{} -- \textit{Continued from previous page}} \\
+    \toprule
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} \\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{4}{r@{}}{\textit{Continued on next page}} \\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
+11 & diva2:1762830 & Privacy preserving data access mechanism for health data\\
+8, 9, 12 & diva2:1876313 & Efficiency analysis and improvement strategies for maintenance systems in manufacturing industries\\
+7 & diva2:1776501 & Electricity Access in Botswana; Analysis of the On-Grid Electrification and the Viability of Residential Solar PV\\
+7 & diva2:1344097 & Energy Access for the Most Vulnerable Groups & A Study on the Long-Term Effects of Energy Access in a Refugee Camp Context with Inclusion of the Host Community\\
+7 & diva2:1774357 & Establishing the Interlinkages between Sustainable Development Goals (SDGs) and Energy projects\\
+6 & diva2:1290317 & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
+8, 12 & diva2:1687946 & Indicators for Evaluating End-of-life Recovery Strategies - Circular Economy & Drivers and Barriers for Implementation\\
+7 & diva2:1535132 & Indonesian Rural Electrification & What is the most sustainable solution?\\
+2, 3, 7, 9, 10, 15 & diva2:1670024 Interconnections between the Circular Economy and the Sustainable Development Goals (SDGs), asystematic study\\
+7 & diva2:1238696 & Modelling the national electricity system of Rwanda & Contribution to the achievement of Sustainable Development Goal 7\\
+7 & diva2:1238578 & Modelling the power system of Bolivia in order to support the achievement of SDG7\\
+1, 7, 11, 13 & diva2:1773418 & Optimization of an energy system in rural Thailand\\
+1, 2, 11 & diva2:1693410 & Alberga Agricultural Cooperative: Community Center, Vegetable Farming &amp; Market\\
+6 & diva2:1295795 & Renewables-driven membrane distillation for drinking water purification: Main Ethiopian Rift Valley case study\\
+2, 3, 7, 11, 13 & diva2:1736795 & Research on the Hydrothermal Conversion of Xylose Catalysed by CO2-H2O into Furfural\\
+7 & diva2:1466950 & Techno-economic analysis of implementing energy-efficiency and alternative fuels in Indonesia using OSeMOSYS\\
+7, 13 & diva2:1372816 & The OSeMOSYS teaching kit – an example of open educational resources to support sustainable development\\
+6 & diva2:1293964 & Water availability challenges in Mozambique – implications to the Nexus\\
+7, 15 & diva2:1131269 & Analysing Nigeria’s Energy system in light of the UN’s Sustainable Development Goals & A CLEWs assessment\\
+13 & diva2:1458897 & A Closer Look at What Sweden is Doing to Achieve SDG 13\\
+11 & diva2:1331297 & Measuring and Analyzing Accessibility to Green-Blue Areas and Public Transportation & A study of Stockholm’s progress in achieving the United Nations Agenda 2030’s SDG 11\\
+7 & diva2:1478929 & Meeting Future Electricity Needs in the East African Community & Mapping Renewable Energy Potential\\
+11 & diva2:1794809 & Monitoring Urbanization in Sekondi-Takoradi, Ghana, using Multi-Temporal Sentinel-2 MSI Imagery and In-Situ Interviews\\
+6 & diva2:1271159 & Assessing individual water and sanitation insecurity & A novel tool to track universal access, the case of Mukuru informal settlements in Nairobi\\
+7 & diva2:1119247 & Assessment of the Electricity Generation Mix in Ghana & the Potential of Renewable Energy\\
+7 & diva2:1476743 & Solar Energy Potential in Kosovo & Pilot study of installation with photovoltaic modules at The University of Prishtina\\
+12 & diva2:1782336 & Reuse Community Center\\
+    \midrule
+mentions "United Nations Sustainable Development Goals (UN SDGs)" but gives no explicit examples & diva2:1346613 & A Comparison of Traceability Approaches and Certifications in the Clothing Industry & A Case Study at ASKET AB\\
+\hline
+mentions SDGs in the subtitle and SDG in the abstracts & diva2:1128311 & A Future in Sustainable Development & Backcasting the SDGs\\
+\hline
+Mentions SDGs in the keywords &  diva2:1881359 & A Multimethod Assessment of Carbon Capture and Storage Possibilities in Sweden\\
+\hline
+mentions SDGs & diva2:1591668 & BIM och digitalisering i byggprocessen & Automatisering av kostnadskalkylsberäkning i projekteringfasen\\
+\hline
+says that 5 of the SDGs have been chosen, but does not say which & diva2:1626140 & BIM with Building Sustainability Relating Sustainable Development Goals (SDGs) to simulations\\
+\hline
+1, 10, 11 &   diva2:1978148 & Economic and Social Impacts of Small-Scale Rental Housing & A Case Study in Langa Township, Cape Town, South Africa\\
+\hline
+studies SDGs versus Anthropocene Traps (ATs) & diva2:2042948 & Empirical Links Between Sustainable Development Goals and Anthropocene Traps & A Global Analysis of National Trajectories and Their Implications for a Post‑2030 Agenda\\
+\hline
+12 & diva2:1485244 & EVALUATING THE REVERSE LOGISTICS AND VEHICLE ROUTING OF CLOTHES & A CASE STUDY FOR THE SWEDISH RED CROSS\\
+\hline
+(implicitly) 6 &  diva2:1307069 & Hydrological and chloride transport processes in a small catchment of the Norrström Basin & a MIKE SHE modelling approach\\
+\hline
+analyzes Grand Ethiopian Renaissance Dam (GERD) with respect to the SDGs & diva2:1214141 & Identifying Synergies and Trade-offs between the Grand Ethiopian Renaissance Dam and the Sustainable Development Goals\\
+\hline
+analyzes municipal implementation of SDGs & diva2:1260487 & Implementing the 2030 Agenda in the municipal spatial planning process: Challenges and opportunities in a Swedish context\\
+\hline
+builds a model based on 14 of the 17 SDGs &  diva2:1231585 & Integrating sustainability aspects into the business development processes of Hemfrid\\
+\hline
+developed a matrix-model in which the SDGs were connected to Global Reporting Initiative (GRI) as well as Sweden’s Environmental Objectives (SEO) & diva2:943024 & Integrating sustainability in the core business & From global goals to local application\\
+\hline
+implementing the framework “Sustainable Development Goals Impact Assessment Framework for Energy Projects” (SDG-IAE) & diva2:1474279 & Mapping interlinkages between energy projects and the SDGs & Implementing and evaluating the Sustainable Development Goals Impact Assessment Framework for Energy Projects\\
+\hline
+(possibly) 12  & diva2:1968745 & RENOVATION OF RESIDENTIAL BUILDINGS FROM THE 1970S & Goals, challenges and method for introducing circularity in the construction industry\\
+\hline
+(implicitly) 6 &  diva2:1349066 & Solar PV water pumping for drinking purposes in rural areas of Colombia & A study on simulation of solar PV pumping system\\
+\hline
+(implicitly) 6 &  diva2:1578892 & The superior option for stormwater management & A case study of Årstafältet\\
+\hline
+3 (Target 3.4 and Target 3.8), 9 & diva2:1992310 & The ergonomic challenges of transcutaneous auricular vagus nerve stimulation (taVNS) devices \\
+\hline
+2 &  diva2:1642811 & The plant pathogen inhibition ability of enzyme-secreting \textit{C. pinensis} and its future application in food production \\
+\hline
+none & diva2:1709486 & Entering to the Japanese market with a sustainability valued product & sustainability awareness and media landscape in Japan\\
+\hline
+none  & diva2:1374217 & Holistic Sustainability Transformation \& Addressing Impacts on Global Biodiversity Integrity & Incumbent Nordic Media Companies\\
+\hline
+9 & diva2:1727830 & Sustainability Evaluation of Transformer Insulating Liquid against UN SDGs \\
+(implicitly) 9 & diva2:1689053 & Sustainability enhancement aimed at assembly processes within large manufacturing industry \\
+\hline
+(possibly) 7   & diva2:1694091 & Analysis of Costs and Emissions Related to Microgrid Electricity Generation in Mae Sariang & A Minor Field Study in Thailand\\
+\hline
+6 & diva2:1325309 & Assessing partnerships to reach customers in water-stressed regions\\
+\hline
+none & diva2:1997371 & Barriers to Total Productive Maintenance in Small Island Developing States & A KTH Field Study from a Carton Manufacturer in Mauritius\\
+\hline
+13 & diva2:1774369 & Climate Action in Energy Infrastructure to Support the SDGs & Mainstreaming Climate Activities across the Project Lifecycle\\
+\hline
+7, 13 &  diva2:2008136 & Design and Optimization of a Containerized Small-Scale Polygeneration System for Emergency Camps & A Case Study in Nepal Kathmandu\\
+\hline
+7, 13 & diva2:1587316 & Design of a Polygeneration system in Filipinas ETCR, Colombia \\
+(implicitly) 9 & diva2:1672668 & Developing an Infrastructure Index in Accordance with Investor Expectations \\
+\hline
+7 & diva2:1449933 & Energy Access for Sustainable Development & A Case Study on Kibera, Kenya\\
+\hline
+considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the interactions between the Sustainable Development Goals and biowaste valorization: Insights from the Swedish context  \\
+\hline
+7 & diva2:1774357 & Establishing the Interlinkages between Sustainable Development Goals (SDGs) and Energy projects\\
+\hline
+6, 7  & diva2:1435267 & Feasibility Study for Production of Biogas from Wastewater and Sewage Sludge & Development of a Sustainability Assessment Framework and its Application\\
+\hline
+10, 12, 16 & diva2:1231528 & How the Nordic countries approach CSR and MSI & A study of firms’ CSR actions. The Nordic model.\\
+\hline
+(possibly) 12 & diva2:840960 & Improving Communication from the UN to the Business Sector & How information about sustainability engagements can be customized in order to facilitate businesses’ investment decisions\\
+\hline
+(possibly) 9, 12, 13 & diva2:1584821 & Key Factors in Driving Sustainability Initiatives in the Supply Chain & A multiple case study of manufacturing companies\\
+\hline
+(possibly) 7, 12, 13 & diva2:1955387 & Life Cycle Analysis of Thermal Energy Storage Systems\\
+\hline
+(possibly) 4, 9, 12 & diva2:1837930 & Navigating Industry 4.0 to Industry 5.0 & Challenges and Strategies for Workforce Transition and its Relation to SDGs\\
+\hline
+7, 13 & diva2:1587311 & Polygeneration system model in rural areas of Colombia & Filipinas ETCR as a case of study\\
+\hline
+(possibly) 2, 8, 9, 12 & diva2:1892246 & Process flowchart analysis as a tool for enhancing sustainability in Industrial mushroom cultivation\\
+\hline
+(possibly) 1, 6, 9 & diva2:1245439 & Product development in low income markets & Identifying user needs and approaches in design in a low income market, with focus on the water filtration market in Malaysia\\
+\hline
+(possibly) 1, 6, 9 & diva2:1294425 [duplicate of diva2:1245439] & Product development in low income markets\\
+\hline
+(possibly) 1, 8, 10 & diva2:1773345 & Social Entrepreneurship in the Favelas of Brazil: Challenges and Constraints\\
+\hline
+(possibly) 9, 12, 13 &  diva2:1694932 & Sustainability in the restaurant industry & The contribution of cloud kitchens\\
+\hline
+(possibly) 9, 12 &  diva2:1695621 & Sustainable machinery and equipment investments & Incorporating the UN’s Sustainable Development Goals and sustainability criteria in the decision-making\\
+\hline
+(possibly) 7, 11 & diva2:1294536 & Techno-Economic analysis of a Solar PV Energy System in Zimbabwe Country Office\\
+\hline
+(possibly) 3, 12 & diva2:1652587 & A Statistical Analysis Regarding The Sustainable Development Goals and Life Expectancy\\
+\hline
+3, 8, 9, 10, 11, 12, 13, 14, 15, 17 (see Figure 10 on page 28) & diva2:1360214 & Operationalizing the SDGs in a Systems Engineering Framework for ship design concept studies\\
+\end{longtable}
+\clearpage
+\begin{comment}
+\section{Case studies}
+\label{sec:CaseStudies}
+
+\clearpage
+\end{comment}
+
+\section{Use of AI}
+\label{sec:UseofAI}
+
+Google's Gemini was used\footnote{Via my own personal subscription.} throughout this study to assist in drafting, revising, and critiquing the text and enforce consistent usage of \LaTeX{} macros.
+
+Note that \textbf{no} \gls{LLM} was trained or fine-tuned on the \gls{DiVA} corpus; rather, Gemini assisted in refining the lexicon and rule-based Python classifier (\texttt{sdg\_classifier\_dual\_language.py}) and identifying missing English and Swedish domain terms surfaced by the corpus-audit scripts. The author reviewed and verified all code modifications, lexicon additions, and textual revisions.
+
+\clearpage
+\section{Limitations}
+\label{sec:Limitations}
+A major limitation is that very few of the first- and second-cycle theses have \glspl{SDG} information as metadata. Some theses mention \gls{SDG} or \glspl{SDG} in the abstract; however, very few explicitly identify the relevant \glspl{SDG} by number.
+
+\section{Conclusions}
+\label{sec:Conclusions}
+
+
+\section{Future Work}
+\label{sec:FutureWork}
+
+\begin{comment}
+    
+
+\clearpage
+\section{Recommendations}
+\label{sec:recommendations}
+This section presents recommendations based on observations from this study to improve the quality of \glspl{SDG}.
+
+\Needspace*{15\baselineskip}
+\subsection{For Authors}
+
+\begin{recommendation}[]
+\label{rec:explicitScope}
+
+\end{recommendation}
+
+\begin{recommendation}[]
+\label{rec:NotForSignalingDualUse}
+
+\end{recommendation}
+
+\begin{recommendation}[]
+\label{rec:EnsureSpecificSDGs}
+
+\end{recommendation}
+
+
+
+
+\Needspace*{14\baselineskip}
+\subsection{For Supervisors, Repository Managers, and KTH Library}
+
+\begin{recommendation}[]
+\label{rec:blankValidAndAudit}
+
+\end{recommendation}
+
+\begin{recommendation}[]
+\label{rec:divaQualityControl}
+
+\end{recommendation}
+
+\end{comment}
+
+
+\clearpage
+
+\phantomsection % Directs hyperref to anchor exactly here
+% Align the text expansion of the glossary entries
+\newglossarystyle{mylong}{%
+  \setglossarystyle{long}%
+  \renewenvironment{theglossary}%
+     {\begin{longtable}[l]{@{}p{\dimexpr 2cm-\tabcolsep}p{0.8\hsize}}}% <-- change the value here
+     {\end{longtable}}%
+ }
+
+\addcontentsline{toc}{section}{List of Acronyms and Abbreviations}
+
+\printglossary[style=mylong, type=\acronymtype, title={List of Acronyms and Abbreviations}]
+\end{document}
