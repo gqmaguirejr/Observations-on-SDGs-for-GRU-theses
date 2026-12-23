@@ -19,7 +19,7 @@
     }
 %\end{comment}
 
-\documentclass{article}
+\documentclass[12pt,a4paper]{article}
 % Load datatool and babel/polyglossia
 
 % include a variety of packages that are useful
@@ -373,10 +373,16 @@ allcolors=blue,
 \pagenumbering{roman}
 \setcounter{page}{1}
 \begin{abstract}
-This report concerns the assignment of U.N. \glspl{SDG} for GRU theses from \gls{KTH} that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} first- and second-cycle theses, only \num{8} have \glspl{SDG} reported in \gls{DiVA}'s \glspl{SDG} metadata field.
-
-
+This report concerns the assignment of the \gls{UN}'s \glspl{SDG} for \gls{GRU} theses from \gls{KTH} that were available via \gls{DiVA} on 15 December 2026. Of \num{45896} first- and second-cycle theses, only \num{8} have \glspl{SDG} reported in \gls{DiVA}'s \glspl{SDG} metadata field. A further dual-language analysis of metadata files from \num{31578} theses (2016 through 15 December 2026) examines explicit mentions of \texttt{SDG}/\texttt{SDGs} alongside broader sustainability phrasing (\enquote{sustainable development} and \enquote{\foreignlanguage{swedish}{hållbar utveckling}}) in titles, abstracts, and keywords. Document-level mentions of these terms rose after 2016--2017, peaked around 2019--2021, and subsequently declined in share, while broader sustainability phrasing consistently outnumbered explicit \gls{SDG} labels. These findings indicate that the sparse \gls{DiVA} metadata reflects reporting and workflow gaps rather than an absence of sustainability-related efforts. The report concludes with practical recommendations for authors, supervisors, \gls{DiVA} administrators, and \gls{KTH} Library --- including clearer documentation of sustainability and ethics reflections, consistent metadata entry, and record deduplication --- and motivates future full-text, multilingual audits.
 \end{abstract}
+
+\selectlanguage{swedish}
+\begin{otherlanguage}{swedish}\begin{abstract}
+Denna rapport behandlar tilldelningen av FN:s globala mål för hållbar utveckling (\glspl{SDG}) för examensarbeten på \gls{GRU} vid \gls{KTH} som var tillgängliga via \gls{DiVA} den 15 december 2026. Av \num{45896} examensarbeten på grund- och avancerad nivå har endast \num{8} fått \glspl{SDG} rapporterade i \gls{DiVA}:s metadatafält för \glspl{SDG}. En vidare tvåspråkig analys av metadatafiler från \num{31578} examensarbeten (2016 till och med den 15 december 2026) undersöker explicita omnämnanden av \texttt{SDG}/\texttt{SDGs} tillsammans med bredare hållbarhetsformuleringar (\enquote{\foreignlanguage{english}{sustainable development}} och \enquote{hållbar utveckling}) i titlar, sammanfattningar och nyckelord. Omnämnanden på dokumentnivå av dessa termer ökade efter 2016--2017, nådde en topp omkring 2019--2021 och minskade därefter som andel, medan bredare hållbarhetsformuleringar genomgående var vanligare än explicita \gls{SDG}-etiketter. Dessa resultat tyder på att glesa \gls{DiVA}-metadata speglar brister i rapportering och arbetsflöden snarare än en avsaknad av hållbarhetsrelaterade insatser. Rapporten avslutas med praktiska rekommendationer för författare, handledare, \gls{DiVA}-administratörer och \gls{KTH} Bibliotek --- däribland tydligare dokumentation av reflektioner kring hållbar utveckling och etik, konsekvent metadataregistrering samt dubblettrensning av poster --- och motiverar framtida flerspråkiga fulltextgranskningar.
+\end{abstract}
+\end{otherlanguage}
+
+\selectlanguage{english}
 \clearpage
 \tableofcontents
 
@@ -387,10 +393,9 @@ This report concerns the assignment of U.N. \glspl{SDG} for GRU theses from \gls
 \section{Introduction}
 \label{sec:intro}
 
-This report concerns the assignment of U.N. \glspl{SDG} for 
-first- and second-cycle theses at \gls{KTH}; more specifically, it considers those that were available via \gls{DiVA} on 15 December 2026. Of \num{45598} theses, only \num{8} have \glspl{SDG} reported in DiVA. For details see \Cref{sec:actualData}.
+This report concerns the assignment of the \gls{UN} \glspl{SDG} for first- and second-cycle theses at \gls{KTH}; more specifically, it considers those that were available via \gls{DiVA} on 15 December 2026. Of \num{45896} theses, only \num{8} have \glspl{SDG} recorded in \gls{DiVA}. For details, see \Cref{sec:actualData}.
 
-Since 2022, \gls{DiVA} has offered support for authors to indicate relevant \glspl{SDG} for their publication when entering metadata into \gls{DiVA}. A key purpose of identifying \glspl{SDG} is to help readers find relevant work for specific \glspl{SDG}. A secondary purpose is to support rankings and other external evaluations that track institutional efforts regarding \glspl{SDG}.
+Since 2022, \gls{DiVA} has offered support for authors to indicate relevant \glspl{SDG} for their publication when entering metadata. A key purpose of identifying \glspl{SDG} is to help readers find relevant work for specific \glspl{SDG}. A secondary purpose is to support rankings and other external evaluations that track institutional efforts regarding the \glspl{SDG}.
 
 Impatient readers may want to skip directly to the \textbf{Conclusions} in \Cref{sec:Conclusions} and \textbf{Recommendations} in \Cref{sec:recommendations}.
 
@@ -401,7 +406,8 @@ There are several major objectives for this document:
     \item Assess the current use of \glspl{SDG} for first- and second-cycle theses.
     \item Encourage the reporting of \glspl{SDG} for first- and second-cycle theses. This is to serve two purposes:
     \begin{enumerate}
-        \item For pedagogic reasons: To encourage students to think about the \glspl{SDG} in keeping with the legal and degree requirements.
+            \item For pedagogic reasons: To encourage students to think about the \glspl{SDG} in keeping with the legal and degree requirements\footnote{Note that the requirement is for students to consider sustainable development when selecting their research topic and when conducting their work; it does \textbf{not} mandate doing so solely in terms of the \gls{UN} \glspl{SDG}. Because the \glspl{SDG} are universal policy objectives, they capture only one aspect of considering sustainable development. See, for example, the statements in \Cref{tab:explicitSDGsB}. In addition, there are abstracts that refer to sustainable development but do not mention the \gls{UN} \glspl{SDG}.}.
+
         \item To make it easier for others to find relevant theses.
     \end{enumerate}
 \end{itemize}
@@ -439,10 +445,13 @@ A script, \fname{sdg\_classifier\_dual\_language.py}, is available in the \dname
 \subsection{Three-Tier Suggestion Precedence}
 \label{sec:threeTierSuggestionPrecedence}
 When generating a \texttt{Suggested 'SDGs' value}, the dual-language classifier applies a strict three-tier precedence hierarchy:
+{\small
 \begin{equation*}
   \text{In-text explicit declarations} \;>\; \text{Pre-existing file metadata} \;>\; \text{Unscoped keyword inference}.
 \end{equation*}
-Specifically, if the abstract or keywords contain explicit author declarations (\eg \enquote{SDG~13}), the classifier scopes its suggestion to those declared goals; otherwise, if the input \gls{JSON} record already contains a non-empty \texttt{"SDGs"} field based on collected \gls{SDG} notes from a \gls{DiVA} record, it preserves those pre-assigned goals (\enquote{Scoped to pre-assigned SDGs in metadata}); and only when neither source is present does it fall back to the top-$k$ keyword-inferred goals meeting the minimum hit threshold ($\ge \texttt{--min-hits}$, by default this is \num{2}). This conservative design prevents automated batch runs from silently overwriting curated repository metadata, while the full 17-element \texttt{Match Vector} and \texttt{Top Keyword Matching Goals} breakdown are always computed and output so that zero-evidence self-deposit errors or omitted co-primary goals remain immediately visible during audit review.
+}
+
+Specifically, if the abstract or keywords contain explicit author declarations (\eg,  \enquote{SDG~13}), the classifier scopes its suggestion to those declared goals; otherwise, if the input \gls{JSON} record already contains a non-empty \texttt{"SDGs"} field based on collected \gls{SDG} notes from a \gls{DiVA} record, it preserves those pre-assigned goals (\enquote{Scoped to pre-assigned SDGs in metadata}); and only when neither source is present does it fall back to the top-$k$ keyword-inferred goals meeting the minimum hit threshold ($\ge \texttt{--min-hits}$, by default this is \num{2}). This conservative design prevents automated batch runs from silently overwriting curated repository metadata, while the full 17-element \texttt{Match Vector} and \texttt{Top Keyword Matching Goals} breakdown are always computed and output so that zero-evidence self-deposit errors or omitted co-primary goals remain immediately visible during audit review.
 
 \subsection{Scope Boundaries}
 \label{sec:scope_boundaries}
@@ -454,7 +463,7 @@ Furthermore, this study does not identify individual authors or \gls{DiVA} admin
 
 \section{DiVA reported SDGs}
 \label{sec:actualData}
-Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, only \num{8} have \glspl{SDG} reported in \gls{DiVA} (in the \glspl{SDG} meta data field), see \Cref{tab:reportedSDGs}.
+Of \num{45896} \gls{GRU} theses, available via \gls{DiVA} on 15 December 2026, only \num{8} have \glspl{SDG} reported in \gls{DiVA} (in the \glspl{SDG} metadata field), see \Cref{tab:reportedSDGs}.
 
 \begin{table}[!ht]
   \centering
@@ -479,15 +488,15 @@ A Wearable Sensor-Based Analysis Across Snow, Treadmill, and Asphalt Conditions\
 \FloatBarrier
 \clearpage
 
-\section{SDGs in DiVA abstracts or titles}
-\label{sec:explictMentionInAbstract}
-Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{27} have \glspl{SDG} explicitly in the abstract(s) in \gls{DiVA} [shown first in \Cref{tab:explicitSDGs}] and \num{47} have an explicit mention of \glspl{SDG} in the abstracts or titles [the latter part of \Cref{tab:explicitSDGs} - with each of the entries separated by a horizontal rule]. Note that in the latter part of the table there are entries with \enquote{none}, \enquote{(implicitly)}, \enquote{(possibly)}, and \enquote{considered 15 different (unspecified) \glspl{SDG}} or other text in the \glspl{SDG} column; these represent theses where the term \gls{SDG} or \glspl{SDG} is given in the abstract or title, but no specific \glspl{SDG} was identified by the author. The indications \enquote{(implicitly)} and \enquote{(possibly)} are based on my reading of the title, abstract, and keywords (often with the help of my dual-language classifier script).
+\section{SDGs in DiVA abstracts, keywords, or titles}
+\label{sec:explictMentions}
+Of \num{45896} \gls{GRU} theses, available via \gls{DiVA} on 15 December 2026, \num{44} have identified specific \glspl{SDG} [shown in \Cref{tab:explicitSDGsA}] and \num{42} have an explicit mention of \glspl{SDG} in the abstracts, keywords, or titles [shown in \Cref{tab:explicitSDGsB} - with each of the entries separated by a horizontal rule]. Note that in \Cref{tab:explicitSDGsB} there are entries with \enquote{none}, \enquote{(implicitly)}, \enquote{(possibly)}, and \enquote{considered 15 different (unspecified) \glspl{SDG}} or other text in the \glspl{SDG} column; these represent theses where the term \gls{SDG} or \glspl{SDG} is given in the abstract, keywords, or title, but no specific \glspl{SDG} was identified by the author. The indications \enquote{(implicitly)} and \enquote{(possibly)} are based on my reading of the title, abstract, and keywords (often with the help of my dual-language classifier script).
 
     
 
-\begin{longtable}{L{3cm} L{2.4cm} L{4cm} L{4cm}}
-  \caption{Explicit mention of SDGs (excluding those already shown in \Cref{tab:reportedSDGs})}
-  \label{tab:explicitSDGs}\\
+\begin{longtable}{L{3cm} L{2.8cm} L{3.8cm} L{3.5cm}}
+  \caption{Explicit mention of specific SDGs (excluding those already shown in \Cref{tab:reportedSDGs})}
+  \label{tab:explicitSDGsA}\\
     \toprule
     \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} (if present)\\
     \midrule
@@ -518,7 +527,7 @@ Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{27
 7 & diva2:1238696 & Modelling the national electricity system of Rwanda & Contribution to the achievement of Sustainable Development Goal 7\\
 7 & diva2:1238578 & Modelling the power system of Bolivia in order to support the achievement of SDG7\\
 1, 7, 11, 13 & diva2:1773418 & Optimization of an energy system in rural Thailand\\
-1, 2, 11 & diva2:1693410 & Alberga Agricultural Cooperative: Community Center, Vegetable Farming \& Market\\
+1 & diva2:1693410 & Alberga Agricultural Cooperative: Community Center, Vegetable Farming \& Market\\
 2, 3, 7, 11, 13 & diva2:1736795 & Research on the Hydrothermal Conversion of Xylose Catalysed by CO2-H2O into Furfural\\
 7 & diva2:1466950 & Techno-economic analysis of implementing energy-efficiency and alternative fuels in Indonesia using OSeMOSYS\\
 7, 13 & diva2:1372816 & The OSeMOSYS teaching kit – an example of open educational resources to support sustainable development\\
@@ -532,7 +541,47 @@ Of \num{45598} GRU theses, available via \gls{DiVA} on 15 December 2026, \num{27
 7 & diva2:1119247 & Assessment of the Electricity Generation Mix in Ghana & the Potential of Renewable Energy\\
 7 & diva2:1476743 & Solar Energy Potential in Kosovo & Pilot study of installation with photovoltaic modules at The University of Prishtina\\
 12 & diva2:1782336 & Reuse Community Center\\
+3 &  diva2:1983569 & Beyond Windows\\
+9, 12 & diva2:1985587 & 2D Barcodes in Grocery Retail & Design of an Updated Inventory Management System and Post-Implementation Effects\\
+3 & diva2:1985750 & A Comparative Analysis of Object Detection Models in the Electronic Sports Domain\\
+11 & diva2:1710386 & An analysis of whether a level four autonomous vehicle can contribute to a more sustainable public transportation system & A review of the 5G-ride project from the perspective of sustainability\\
+3 & diva2:2083535 & Composing Light on an Art Installation: Projection Mapping with Daylight, and Artificial Light\\
+13 & diva2:1971393 & Finding Poverty Effects of Climate Change Using Natural Language Processing\\
+10 & diva2:1985743 & Read the Room & Investigating Bias in Machine Learning for Emotion Prediction\\
+4 & diva2:2088557 & Design for Adoption: Strategies for the Integration of an AI Tutoring Platform\\
+6, 7, 9 & diva2:2010392 & Evaluating the Potential Impact of SolAqua’s Technology in Spanish Solar Irrigation & Economic Models and Market Research\\
+12 & diva2:1460540 & Food waste reduction in Swedish food retail & Understanding barriers and incentives\\
+8, 12 & diva2:2107932 & Improving Internal Logistics and Material Flow - Applying Visual Management and 5S\\
+7, 13 & diva2:2006216 & Predicting Local Energy Demand and Optimizing Energy Storage in Sweden\\
+
+1, 10, 11 &   diva2:1978148 & Economic and Social Impacts of Small-Scale Rental Housing & A Case Study in Langa Township, Cape Town, South Africa\\
+3 (Target 3.4 and Target 3.8), 9 & diva2:1992310 & The ergonomic challenges of transcutaneous auricular vagus nerve stimulation (taVNS) devices\\
+2 &  diva2:1642811 & The plant pathogen inhibition ability of enzyme-secreting \textit{C. pinensis} and its future application in food production\\
+12 & diva2:1485244 & EVALUATING THE REVERSE LOGISTICS AND VEHICLE ROUTING OF CLOTHES & A CASE STUDY FOR THE SWEDISH RED CROSS\\
+7, 13 & diva2:1587316 & Design of a Polygeneration system in Filipinas ETCR, Colombia\\
+7, 13 & diva2:1587311 & Polygeneration system model in rural areas of Colombia & Filipinas ETCR as a case of study\\
+\end{longtable}
+
+\begin{longtable}{L{3cm} L{2.8cm} L{3.8cm} L{3.5cm}}
+  \caption{Explicit mention of SDGs but not identification of specific SDGs}
+  \label{tab:explicitSDGsB}\\
+    \toprule
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle} (if present)\\
     \midrule
+    \endfirsthead
+
+    \multicolumn{4}{@{}l}{\tablename\ \thetable{} -- \textit{Continued from previous page}}\\
+    \toprule
+    \textbf{SDGs} & \textbf{DiVA ID} & \textbf{Title} & \textbf{Subtitle}\\
+    \midrule
+    \endhead
+
+    \midrule
+    \multicolumn{4}{r@{}}{\textit{Continued on next page}}\\
+    \endfoot
+
+    \bottomrule
+    \endlastfoot
 mentions "United Nations Sustainable Development Goals (UN SDGs)" but gives no explicit examples & diva2:1346613 & A Comparison of Traceability Approaches and Certifications in the Clothing Industry & A Case Study at ASKET AB\\
 \hline
 mentions SDGs in the subtitle and SDG in the abstracts & diva2:1128311 & A Future in Sustainable Development & Backcasting the SDGs\\
@@ -543,11 +592,7 @@ mentions SDGs & diva2:1591668 & BIM och digitalisering i byggprocessen & Automat
 \hline
 says that 5 of the SDGs have been chosen, but does not say which & diva2:1626140 & BIM with Building Sustainability Relating Sustainable Development Goals (SDGs) to simulations\\
 \hline
-1, 10, 11 &   diva2:1978148 & Economic and Social Impacts of Small-Scale Rental Housing & A Case Study in Langa Township, Cape Town, South Africa\\
-\hline
 studies SDGs versus Anthropocene Traps (ATs) & diva2:2042948 & Empirical Links Between Sustainable Development Goals and Anthropocene Traps & A Global Analysis of National Trajectories and Their Implications for a Post-2030 Agenda\\
-\hline
-12 & diva2:1485244 & EVALUATING THE REVERSE LOGISTICS AND VEHICLE ROUTING OF CLOTHES & A CASE STUDY FOR THE SWEDISH RED CROSS\\
 \hline
 (implicitly) 6 &  diva2:1307069 & Hydrological and chloride transport processes in a small catchment of the Norrström Basin & a MIKE SHE modelling approach\\
 \hline
@@ -567,39 +612,33 @@ implementing the framework “Sustainable Development Goals Impact Assessment Fr
 \hline
 (implicitly) 6 &  diva2:1578892 & The superior option for stormwater management & A case study of Årstafältet\\
 \hline
-3 (Target 3.4 and Target 3.8), 9 & diva2:1992310 & The ergonomic challenges of transcutaneous auricular vagus nerve stimulation (taVNS) devices\\
-\hline
-2 &  diva2:1642811 & The plant pathogen inhibition ability of enzyme-secreting \textit{C. pinensis} and its future application in food production\\
-\hline
 none & diva2:1709486 & Entering to the Japanese market with a sustainability valued product & sustainability awareness and media landscape in Japan\\
 \hline
 none  & diva2:1374217 & Holistic Sustainability Transformation \& Addressing Impacts on Global Biodiversity Integrity & Incumbent Nordic Media Companies\\
 \hline
-9 & diva2:1727830 & Sustainability Evaluation of Transformer Insulating Liquid against UN SDGs\\
+(possibly) 9 & diva2:1727830 & Sustainability Evaluation of Transformer Insulating Liquid against UN SDGs\\
 \hline
 (implicitly) 9 & diva2:1689053 & Sustainability enhancement aimed at assembly processes within large manufacturing industry\\
 \hline
 (possibly) 7   & diva2:1694091 & Analysis of Costs and Emissions Related to Microgrid Electricity Generation in Mae Sariang & A Minor Field Study in Thailand\\
 \hline
-6 & diva2:1325309 & Assessing partnerships to reach customers in water-stressed regions\\
+(implicitly) 6 & diva2:1325309 & Assessing partnerships to reach customers in water-stressed regions\\
 \hline
 none & diva2:1997371 & Barriers to Total Productive Maintenance in Small Island Developing States & A KTH Field Study from a Carton Manufacturer in Mauritius\\
 \hline
-13 & diva2:1774369 & Climate Action in Energy Infrastructure to Support the SDGs & Mainstreaming Climate Activities across the Project Lifecycle\\
+(implicitly) 13 & diva2:1774369 & Climate Action in Energy Infrastructure to Support the SDGs & Mainstreaming Climate Activities across the Project Lifecycle\\
 \hline
-7, 13 &  diva2:2008136 & Design and Optimization of a Containerized Small-Scale Polygeneration System for Emergency Camps & A Case Study in Nepal Kathmandu\\
-\hline
-7, 13 & diva2:1587316 & Design of a Polygeneration system in Filipinas ETCR, Colombia\\
+(implicitly) 7, 13 &  diva2:2008136 & Design and Optimization of a Containerized Small-Scale Polygeneration System for Emergency Camps & A Case Study in Nepal Kathmandu\\
 \hline
 (implicitly) 9 & diva2:1672668 & Developing an Infrastructure Index in Accordance with Investor Expectations\\
 \hline
-7 & diva2:1449933 & Energy Access for Sustainable Development & A Case Study on Kibera, Kenya\\
+(implicitly) 7 & diva2:1449933 & Energy Access for Sustainable Development & A Case Study on Kibera, Kenya\\
 \hline
 considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the interactions between the Sustainable Development Goals and biowaste valorization: Insights from the Swedish context\\
 \hline
-6, 7  & diva2:1435267 & Feasibility Study for Production of Biogas from Wastewater and Sewage Sludge & Development of a Sustainability Assessment Framework and its Application\\
+(implicitly) 6, 7  & diva2:1435267 & Feasibility Study for Production of Biogas from Wastewater and Sewage Sludge & Development of a Sustainability Assessment Framework and its Application\\
 \hline
-10, 12, 16 & diva2:1231528 & How the Nordic countries approach CSR and MSI & A study of firms’ CSR actions. The Nordic model.\\
+(possibly) 10, 12, 16 & diva2:1231528 & How the Nordic countries approach CSR and MSI & A study of firms’ CSR actions. The Nordic model.\\
 \hline
 (possibly) 12 & diva2:840960 & Improving Communication from the UN to the Business Sector & How information about sustainability engagements can be customized in order to facilitate businesses’ investment decisions\\
 \hline
@@ -608,8 +647,6 @@ considered 15 different (unspecified) SDGs & diva2:1803144 & Establishing the in
 (possibly) 7, 12, 13 & diva2:1955387 & Life Cycle Analysis of Thermal Energy Storage Systems\\
 \hline
 (possibly) 4, 9, 12 & diva2:1837930 & Navigating Industry 4.0 to Industry 5.0 & Challenges and Strategies for Workforce Transition and its Relation to SDGs\\
-\hline
-7, 13 & diva2:1587311 & Polygeneration system model in rural areas of Colombia & Filipinas ETCR as a case of study\\
 \hline
 (possibly) 2, 8, 9, 12 & diva2:1892246 & Process flowchart analysis as a tool for enhancing sustainability in Industrial mushroom cultivation\\
 \hline
@@ -640,28 +677,158 @@ Note that \textbf{no} \gls{LLM} was trained or fine-tuned on the \gls{DiVA} corp
 
 \section{Limitations}
 \label{sec:Limitations}
-A major limitation is that very few first- and second-cycle theses include \glspl{SDG} information as metadata. Some theses mention \gls{SDG} or \glspl{SDG} in the abstract; however, very few explicitly identify the relevant \glspl{SDG} by number.
+A major limitation is that very few first- and second-cycle theses include \glspl{SDG} information as metadata. Some theses mention \gls{SDG} or \glspl{SDG} in the abstract; however, few explicitly identify the relevant \glspl{SDG} by number.
 
-Additionally, there were duplicate/cross-posted DiVA records; however, I have \textbf{not} attempted to manually reduce the counts to eliminate the effect of the duplicates.
+Additionally, there were duplicate/cross-posted \gls{DiVA} records. I \textbf{did not} attempt to manually reduce the counts to eliminate the effect of the duplicates; instead, I counted each \gls{DiVA} record.
 
-The total set of theses included older theses that were written before the introduction of \glspl{SDG}. Specifically, \num{39726} of the \gls{DiVA} records are theses entered into \gls{DiVA} before 2024; thus \num{5872} were entered in 2024 or later.
+The total set of theses includes older theses written before the introduction of the \glspl{SDG} (September 2015): \num{14318} \gls{GRU} theses in \gls{DiVA} were prior to 2016 and \num{31578} post-2016 (for a total of \num{45896}).
+As noted in \Cref{sec:intro_structure}, some abstracts also refer to sustainable development \textbf{without} mentioning the \gls{UN} \glspl{SDG}. An analysis of this is left for future work (see \Cref{sec:futureWork}).
 
-\section{Conclusions}
-\label{sec:Conclusions}
 
-Very few \gls{DiVA} entries have the \glspl{SDG} metadata entered. Only a small fraction of theses have an explicit indication of specific \glspl{SDG} in the title, subtitle, abstract, or keywords (in either English or Swedish); and most of these have not been reported in the \glspl{SDG} metadata field in \gls{DiVA}.
+\section{Future Work}
+\label{sec:futureWork}
+
+Future work will analyze abstracts that discuss sustainable development \textit{without} invoking the \gls{UN} \glspl{SDG}. A preliminary check of the \num{31578} theses (using a file of metadata per thesis) from 2016 through 15 December 2026 using the command in \Cref{lst:findSustainableDevelopment} returned \num{451} case-sensitive matches for \enquote{sustainable development} and \num{2888} for \enquote{sustainable} (noting that \texttt{find \dots -exec grep \dots -print} is case-sensitive, searches full files rather than restricted fields, and omits Swedish equivalents). A case-insensitive search for \enquote{sustainable development} reveals \num{604} unique metadata files, while a case-insensitive search for \enquote{hållbar utveckling} reveals \num{400} unique metadata files, with \num{339} files matching both phrases. \Cref{tab:sustainableDevelopmentDualLanguage} summarizes these dual-language file counts.
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Looking for mentions of sustainable development}, label=lst:findSustainableDevelopment]
+find . -type f -exec grep "sustainable development" {} \; -print
+\end{lstlisting}
+\FloatBarrier
+
+\begin{table}[!ht]
+  \centering
+  \caption{Unique metadata file counts for \enquote{sustainable development} and \enquote{\foreignlanguage{swedish}{hållbar utveckling}}}
+  \label{tab:sustainableDevelopmentDualLanguage}
+  \begin{tabular}{l S[table-format=4.0] S[table-format=4.0]}
+    \toprule
+    \textbf{Set} & {\textbf{Number}}& {\shortstack{\textbf{Without}\\\textbf{\enquote{SDG}}}}\\
+    \midrule
+    English & 604 & 530\\
+    Swedish & 400 & 362\\
+    Both & 339 & 304\\
+    English only & 265 & 226\\
+    Swedish only & 61 & 58\\
+    Union & 665 & 588\\
+    \midrule
+    SDG & 103 & {---}\\
+    SDG only & 26 & {---}\\
+    SDG in union & 77 & {---}\\
+    \bottomrule
+  \end{tabular}
+\end{table}
+\FloatBarrier
+\noindent Thus, both before and after subtracting records that explicitly cite \glspl{SDG} (and before deduplicating cross-postings), non-\gls{SDG} sustainability phrasing appears substantially more often than explicit \gls{SDG} labels, making a dedicated multilingual audit worthwhile.
+
+As shown in \Cref{tab:sdgSustainabilityByYear}, document-level mentions of \texttt{SDG}/\texttt{SDGs}, \enquote{sustainable development}, and \enquote{\foreignlanguage{swedish}{hållbar utveckling}} rose sharply after 2016--2017, peaked around 2019--2021, and then declined in share---most noticeably in 2025 (\num{1.57}\% English, \num{1.10}\% Swedish, \num{0.35}\% \gls{SDG}/\glspl{SDG}) and partial 2026 (\num{0.93}\%, \num{0.89}\%, and \num{0.19}\%). Because annual thesis volume remained roughly \num{2700}--\num{3200} across most of the window, the post-2021 softening is not merely a denominator artifact; rather, it points to shifting framing conventions or metadata practices that future work should audit, thereby motivating an examination of the full text of the theses to see whether sustainable development is addressed in the body.
+
+\textbf{NB:} Duplicate \gls{DiVA} IDs were only processed once when computing the data shown in \Cref{tab:sdgSustainabilityByYear}. Additionally, HTML markup was stripped, and all of the text was converted to NFC encoding. While 15 December 2026 may seem like a large portion of the year, there can be a lag of up to \num{6} months between a thesis being completed and its entry into \gls{DiVA}. The command used to produce the table is shown in \Cref{lst:SustainableDevelopmentPerYear}. 
+
+\begin{table}[!ht]
+  \centering
+  \caption{Theses mentioning \texttt{SDG}/\texttt{SDGs} (case-sensitive), \enquote{sustainable development}, or \enquote{\foreignlanguage{swedish}{hållbar utveckling}} by publication year (document frequency; deduplicated text blocks per record). Columns are not mutually exclusive, and 2026 reflects only part of the year.}
+  \label{tab:sdgSustainabilityByYear}
+  \setlength{\tabcolsep}{6pt}
+  \begin{tabular}{l S[table-format=5.0]
+      S[table-format=3.0] S[table-format=1.2]
+      S[table-format=3.0] S[table-format=1.2]
+      S[table-format=3.0] S[table-format=1.2]}
+    \toprule
+    & & \multicolumn{2}{c}{\textbf{SDG(s)}}
+      & \multicolumn{2}{c}{\textbf{Sust.\ dev.}}
+      & \multicolumn{2}{c}{\textbf{\foreignlanguage{swedish}{Hållbar utv.}}} \\
+    \cmidrule(lr){3-4} \cmidrule(lr){5-6} \cmidrule(lr){7-8}
+    \textbf{Year} & {\textbf{Theses}}
+      & {\textbf{Count}} & {\textbf{\%}}
+      & {\textbf{Count}} & {\textbf{\%}}
+      & {\textbf{Count}} & {\textbf{\%}} \\
+    \midrule
+    2016 & 2378 &  2 & 0.08 & 28 & 1.18 & 21 & 0.88 \\
+    2017 & 2570 &  3 & 0.12 & 31 & 1.21 & 22 & 0.86 \\
+    2018 & 3074 & 12 & 0.39 & 61 & 1.98 & 44 & 1.43 \\
+    2019 & 2746 & 12 & 0.44 & 63 & 2.29 & 47 & 1.71 \\
+    \addlinespace
+    2020 & 2994 & 10 & 0.33 & 81 & 2.71 & 51 & 1.70 \\
+    2021 & 2939 & 10 & 0.34 & 75 & 2.55 & 50 & 1.70 \\
+    2022 & 2821 &  7 & 0.25 & 56 & 1.99 & 43 & 1.52 \\
+    2023 & 3073 & 10 & 0.33 & 61 & 1.99 & 43 & 1.40 \\
+    \addlinespace
+    2024 & 3115 &  8 & 0.26 & 65 & 2.09 & 45 & 1.44 \\
+    2025 & 3179 & 11 & 0.35 & 50 & 1.57 & 35 & 1.10 \\
+    2026 & 2689 &  5 & 0.19 & 25 & 0.93 & 24 & 0.89 \\
+    \midrule
+    Total & 31578 & 90 & 0.29 & 596 & 1.89 & 425 & 1.35 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\FloatBarrier
+
+\begin{lstlisting}[language={bash}, basicstyle=\footnotesize, escapechar=|, breaklines=true,
+    postbreak=\usebox{\lstbreakbox}, caption={Command to compute mentions of sustainable development terms per year (from 2016 to 15 December 2026)}, label=lst:SustainableDevelopmentPerYear]
+scripts/SDG_sustainability_by_year.py /tmp/SDGs12-from-2016 --output /tmp/sdg_by_year.tex --case-sensitive-sdg  --include-rates --dedup-diva-id
+\end{lstlisting}
+\FloatBarrier
+
+Taken together, these preliminary findings reinforce the main conclusion in \Cref{sec:Conclusions}: formal \gls{SDG} metadata in \gls{DiVA} captures only a tiny fraction of sustainability-related work, and even free-text searches of titles, abstracts, and keywords leave open how extensively students engage with sustainable development inside the theses themselves. A systematic multilingual and full-text audit is therefore the natural next step toward measuring --- and supporting --- actual alignment with the statutory degree requirements.
+
 
 \clearpage
 \section{Recommendations}
 \label{sec:recommendations}
-This section presents recommendations based on observations from this study to improve the quality of \glspl{SDG}.
+This section presents recommendations based on observations from this study to improve the quality of \gls{SDG} reporting and metadata.
 
 \Needspace*{10\baselineskip}
-\subsection{For Authors}
+\subsection{For authors}
 
 \begin{recommendation}[Report the actual SDGs that the thesis supports]
 \label{rec:EnsureSpecificSDGs}
 Be explicit about which \glspl{SDG} (if any) the thesis supports.
+\end{recommendation}
+
+\begin{recommendation}[Document your consideration of sustainable development and ethics]
+\label{rec:studentThinking}
+Include a brief, explicit reflection on both sustainable development and ethics in your thesis. If you conclude that neither area raises relevant issues for your work, state that explicitly and briefly explain why, so examiners and readers can see that both requirements were considered rather than overlooked.
+\end{recommendation}
+
+\begin{tcolorbox}[title={Example statements for students: sustainable development and ethics}]
+\textbf{When no relevant issues apply:}
+\begin{quote}
+Sustainable development and ethics were considered during this project. Because the work consists solely of \emph{[\eg, theoretical analysis of a synthetic dataset / formal verification of an abstract algorithm]} with no human subjects, sensitive data, or direct physical deployment, no direct ethical or sustainability issues were identified as applicable to this thesis.
+\end{quote}
+
+\textbf{When relevant issues do apply:}
+\begin{quote}
+This thesis engages with \emph{[\eg, sustainable development / \gls{UN} \gls{SDG}~7 (Affordable and Clean Energy)]} by \emph{[briefly state how, \eg, evaluating methods that reduce the computational energy demand of X]}. From an ethical perspective, the project involved \emph{[\eg, secondary analysis of anonymized survey data / open-source software reuse]}, which was handled by \emph{[state the mitigation, \eg, following institutional data-management guidelines and ensuring proper attribution]}.
+\end{quote}
+\end{tcolorbox}
+
+
+
+\selectlanguage{swedish}
+\begin{tcolorbox}[title={Exempel på formuleringar för studenter: hållbar utveckling och etik}]
+\textbf{När inga relevanta frågor är tillämpliga:}
+\begin{quote}
+Hållbar utveckling och etik har beaktats under detta projekt. Eftersom arbetet enbart omfattar \emph{[t.ex.\ teoretisk analys av en syntetisk datamängd / formell verifiering av en abstrakt algoritm]} utan mänskliga försökspersoner, känsliga personuppgifter eller direkt fysisk tillämpning, har inga direkta etiska eller hållbarhetsrelaterade frågor bedömts vara tillämpliga på detta examensarbete.
+\end{quote}
+
+\textbf{När relevanta frågor är tillämpliga:}
+\begin{quote}
+Detta examensarbete anknyter till \emph{[t.ex.\ hållbar utveckling / FN:s globala mål~7 (Hållbar energi för alla)]} genom att \emph{[beskriv kortfattat hur, t.ex.\ utvärdera metoder som minskar energiförbrukningen vid beräkningar för X]}. Ur ett etiskt perspektiv har projektet omfattat \emph{[t.ex.\ sekundäranalys av anonymiserade enkätdata / återanvändning av programvara med öppen källkod]}, vilket har hanterats genom att \emph{[ange åtgärd, t.ex.\ följa lärosätets riktlinjer för datahantering och säkerställa korrekt källhänvisning]}.
+\end{quote}
+\end{tcolorbox}
+\selectlanguage{english}
+
+\begin{takeaway}[Where to place these statements?]
+In my first- and second-cycle \LaTeX{} template\footnote{Available from \url{https://www.overleaf.com/read/qxvttmmqbgdt\#fb941e}.}, I suggest a \textbf{Reflections} section in the final chapter. However, this requires that a \gls{DiVA} administrator read this section and then add an entry to the \glspl{SDG} metadata field in \gls{DiVA} (see \Cref{rec:blankValidAndAudit}).
+\end{takeaway}
+
+\Needspace*{10\baselineskip}
+\subsection{For supervisors and teachers of research methodology courses}
+
+\begin{recommendation}[Ensure that students understand the requirements with respect to considering sustainable development and ethics]
+\label{rec:thinking}
+Given the requirements regarding sustainable development and ethics, help students ensure that their reflections on these topics are clearly documented in their thesis. This includes showing them how to state explicitly when no relevant issues apply to either area, confirming that both have nonetheless been considered.
 \end{recommendation}
 
 \Needspace*{10\baselineskip}
@@ -669,17 +836,30 @@ Be explicit about which \glspl{SDG} (if any) the thesis supports.
 
 \begin{recommendation}[Enter the relevant SDGs into the DiVA record]
 \label{rec:blankValidAndAudit}
-Where there are relevant SDGs identified by the author, ensure that these are entered into the \glspl{SDG} metadata field.
+Where there are relevant \glspl{SDG} identified by the author (in the titles, keywords, abstracts, and in the body of the report), ensure that these are entered into the \glspl{SDG} metadata field.
 \end{recommendation}
+
+\begin{takeaway}[Looking beyond the abstract(s)]
+You may need to look in the body of the thesis for a \textbf{Reflections} section (typically in the final chapter) or elsewhere in the thesis for the student's statement(s) with respect to sustainable development, before making an entry in the \glspl{SDG} metadata field when registering a thesis in \gls{DiVA}.
+\end{takeaway}
+
+\begin{takeaway}[Use a tool to help]
+If the student has not made a clear statement regarding sustainable development, it might be worth using a tool, such as my script \fname{sdg\_classifier\_dual\_language.py}, to help you identify potential \glspl{SDG}.
+\end{takeaway}
+
 
 \Needspace*{10\baselineskip}
 \subsection{For KTH Library}
 \begin{recommendation}[Eliminate duplicate DiVA entries]
 \label{rec:divaQualityControl}
-Check for and then remove duplicate entries.
+Check for and then remove duplicate entries. This is necessary because cross-postings across schools (\eg, when two authors of a first-cycle thesis are students in different schools) and duplicate entries skew bibliometric audits.
 \end{recommendation}
+\clearpage
 
+\section{Conclusions}
+\label{sec:Conclusions}
 
+Very few \gls{DiVA} entries have the \glspl{SDG} metadata field populated. Only a small fraction of theses explicitly indicate specific \glspl{SDG} in the title, subtitle, abstract, or keywords (in either English or Swedish), and most of those are not reflected in the \glspl{SDG} metadata field in \gls{DiVA}. At the same time, broader sustainability phrasing appears more frequently than explicit \gls{SDG} labels, suggesting that some of the metadata gap reflects reporting and workflow practices rather than an absence of relevant work. Addressing this requires clearer guidance for authors and supervisors on documenting sustainability and ethics reflections, alongside consistent metadata entry and deduplication in \gls{DiVA} (see \Cref{sec:recommendations}).
 
 \clearpage
 
@@ -695,4 +875,10 @@ Check for and then remove duplicate entries.
 \addcontentsline{toc}{section}{List of Acronyms and Abbreviations}
 
 \printglossary[style=mylong, type=\acronymtype, title={List of Acronyms and Abbreviations}]
+
+
+\clearpage
+\renewcommand{\bibname}{References}
+
+\printbibliography[heading=bibintoc, title={References}]      
 \end{document}
